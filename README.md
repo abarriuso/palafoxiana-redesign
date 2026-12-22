@@ -7,7 +7,9 @@
 
 **English** · [Español](README.es.md)
 
-[Live demo](https://abarriuso.github.io/palafoxiana-redesign/) · [Official site](https://www.palafoxiana.com) · [MIT licence](LICENSE)
+**[→ See the redesign](https://abarriuso.github.io/palafoxiana-redesign/)** · [Features](#features) · [How it is built](#how-it-is-built) · [Official site](https://www.palafoxiana.com)
+
+[![Home page of the redesign, with the library hall](docs/screenshots/desktop.jpg)](https://abarriuso.github.io/palafoxiana-redesign/)
 
 ---
 
@@ -15,18 +17,14 @@
 
 ---
 
-## See the redesign
+## Screenshots
 
-**[→ Live demo](https://abarriuso.github.io/palafoxiana-redesign/)** · [Original site](https://www.palafoxiana.com/)
+| The collection | Dark theme | Mobile |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/collection.jpg" width="360" alt="Collection section, with filters by type of book"> | <img src="docs/screenshots/dark.jpg" width="360" alt="The home page in the dark theme"> | <img src="docs/screenshots/mobile.jpg" width="150" alt="The home page on a phone"> |
 
 > The demo is published with `noindex`: it is a concept redesign and should not
 > compete in search engines with the institution's official site.
-
-## Screenshots
-
-| Desktop | Mobile |
-|:---:|:---:|
-| ![Palafoxiana redesign on desktop](docs/screenshots/palafoxiana-redesign-desktop.png) | ![Palafoxiana redesign on mobile](docs/screenshots/palafoxiana-redesign-mobile.png) |
 
 ---
 
