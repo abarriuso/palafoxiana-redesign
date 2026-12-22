@@ -22,9 +22,13 @@ overrides:
   colord@<2.9.4: ^2.9.4
   source-map-js@<1.2.2: ^1.2.2
   undici@>=8.0.0 <8.12.2: ^8.12.2
-  vite@>=7.0.0 <7.3.7: ^7.3.7
+  vite@>=7.0.0 <7.3.8: ^7.3.8
   # minimatch (GHSA-g3hv-75wg-m249) solo tiene parche en la 11: la 10 que
   # piden eslint 10 y @eslint/config-array no lo recibe. Se sube de major
   # (excepción al criterio de arriba); lint y tests se comprobaron igual.
   # Dic. 2026: GHSA-cf2h-pxjq-68xw y GHSA-hqmv-qgp3-jx75 afectan hasta la 11.0.7.
   minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  # Dic. 2026: GHSA-w3gc-668g-rf8f y GHSA-m6qr-m48x-3xhh, parche en la misma major.
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  # semver 7 (GHSA-rfgr-cjwv-66j6), vía sharp.
+  semver@>=7.0.0 <7.8.6: ^7.8.6
