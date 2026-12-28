@@ -738,6 +738,16 @@ function initCollectionTabs() {
     if (moreWrap) moreWrap.style.display = overflow > 0 ? 'flex' : 'none';
   }
 
+  // La clave se guarda también en data-i18n: es la que vuelve a leer
+  // setLanguage, y sin eso el botón desplegado decía "Mostrar más" al
+  // cambiar de idioma.
+  function setMoreLabel(key) {
+    const span = moreBtn.querySelector('span');
+    if (!span) return;
+    span.dataset.i18n = key;
+    span.textContent = dict(key);
+  }
+
   tabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
       const filter = tab.dataset.tab;
@@ -759,8 +769,7 @@ function initCollectionTabs() {
         grid.classList.add('collapsed');
         if (moreBtn) {
           moreBtn.setAttribute('aria-expanded', 'false');
-          const span = moreBtn.querySelector('span');
-          if (span) span.textContent = dict('collection.show-more');
+          setMoreLabel('collection.show-more');
         }
         grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -783,8 +792,7 @@ function initCollectionTabs() {
     moreBtn.addEventListener('click', () => {
       const isCollapsed = grid.classList.toggle('collapsed');
       moreBtn.setAttribute('aria-expanded', String(!isCollapsed));
-      const span = moreBtn.querySelector('span');
-      if (span) span.textContent = dict(isCollapsed ? 'collection.show-more' : 'collection.show-less');
+      setMoreLabel(isCollapsed ? 'collection.show-more' : 'collection.show-less');
     });
   }
 
