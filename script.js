@@ -115,7 +115,7 @@ const translations = {
     'gallery.img3':      'Detalle arquitectónico de la sala',
     'gallery.img4':      'Sala lateral de lectura',
     'gallery.img5':      'Volúmenes encuadernados en piel',
-    'gallery.img6':      'Libro abierto por la portada de un sermón',
+    'gallery.img6':      'Estanterías en tres niveles',
 
     /* collection */
     'collection.tag':       'Acervo',
@@ -246,7 +246,7 @@ const translations = {
     'gallery.img3':      'Architectural detail of the hall',
     'gallery.img4':      'Side reading room',
     'gallery.img5':      'Leather-bound volumes',
-    'gallery.img6':      'Book open at the title page of a sermon',
+    'gallery.img6':      'Shelving on three levels',
 
     /* collection */
     'collection.tag':       'Collection',
