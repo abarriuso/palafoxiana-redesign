@@ -51,6 +51,10 @@ function safeRemove(key) {
 
 const translations = {
   es: {
+    /* aviso */
+    'notice.text':     'Rediseño conceptual con fines educativos. <strong>No es el sitio oficial</strong> de la Biblioteca Palafoxiana ni tiene relación con la institución.',
+    'notice.official': 'Sitio oficial:',
+
     /* nav */
     'nav.home':              'Inicio',
     'nav.services':          'Visitar',
@@ -106,6 +110,12 @@ const translations = {
     /* gallery */
     'gallery.tag':       'Galería',
     'gallery.title':     'La sala por dentro',
+    'gallery.img1':      'Sala principal de la Biblioteca Palafoxiana',
+    'gallery.img2':      'Anaqueles de la biblioteca',
+    'gallery.img3':      'Detalle arquitectónico de la sala',
+    'gallery.img4':      'Sala lateral de lectura',
+    'gallery.img5':      'Volúmenes encuadernados en piel',
+    'gallery.img6':      'Libro abierto por la portada de un sermón',
 
     /* collection */
     'collection.tag':       'Acervo',
@@ -123,10 +133,18 @@ const translations = {
     'badge.ciencia':        'Ciencia',
     'badge.literatura':     'Literatura',
 
+    /* fichas de libro */
+    'book.chronicarum-author': 'Hartmann Schedel · imp. A. Koberger',
+    'book.vocabulario-author': 'Fr. Alonso de Molina · imp. A. de Espinosa',
+    'book.doctrina-author':    'Fr. Juan de la Anunciación · imp. P. Balli',
+    'book.century-16':         's. XVI',
+    'book.century-17':         's. XVII',
+
     /* contact + form */
     'contact.tag':                 'Contacto',
     'contact.title':               'Escríbenos',
     'contact.address-label':       'Dirección',
+    'contact.street':              '5 Oriente Núm. 5, 2º piso',
     'contact.phone-label':         'Teléfonos',
     'contact.hours-label':         'Horarios',
     'contact.hours-detail':        'De martes a domingo<br>de 10:00 a 18:00 h',
@@ -145,6 +163,10 @@ const translations = {
     'contact.message-label':       'Mensaje',
     'contact.message-placeholder': '¿En qué te podemos ayudar?',
     'contact.message-hint':        'Es una demo y este formulario no envía nada. Para escribir a la biblioteca, usa los datos de contacto.',
+    'contact.name-error':          'Escribe tu nombre',
+    'contact.email-error':         'Escribe un correo válido',
+    'contact.subject-error':       'Selecciona un motivo',
+    'contact.message-error':       'Escribe un mensaje de al menos 10 caracteres',
     'contact.submit':              'Enviar mensaje (demo)',
     'contact.submit-loading':      'Enviando…',
     'contact.privacy':             'Esta página es un rediseño sin servidor detrás. Lo que escribas aquí no se envía ni se guarda.',
@@ -160,6 +182,10 @@ const translations = {
   },
 
   en: {
+    /* notice */
+    'notice.text':     'Conceptual redesign for educational purposes. <strong>This is not the official site</strong> of the Biblioteca Palafoxiana and has no connection with the institution.',
+    'notice.official': 'Official site:',
+
     /* nav */
     'nav.home':              'Home',
     'nav.services':          'Visit',
@@ -215,6 +241,12 @@ const translations = {
     /* gallery */
     'gallery.tag':       'Gallery',
     'gallery.title':     'Inside the hall',
+    'gallery.img1':      'Main hall of the Biblioteca Palafoxiana',
+    'gallery.img2':      'Library shelves',
+    'gallery.img3':      'Architectural detail of the hall',
+    'gallery.img4':      'Side reading room',
+    'gallery.img5':      'Leather-bound volumes',
+    'gallery.img6':      'Book open at the title page of a sermon',
 
     /* collection */
     'collection.tag':       'Collection',
@@ -232,10 +264,18 @@ const translations = {
     'badge.ciencia':        'Science',
     'badge.literatura':     'Literature',
 
+    /* book cards */
+    'book.chronicarum-author': 'Hartmann Schedel · printed by A. Koberger',
+    'book.vocabulario-author': 'Fr. Alonso de Molina · printed by A. de Espinosa',
+    'book.doctrina-author':    'Fr. Juan de la Anunciación · printed by P. Balli',
+    'book.century-16':         '16th c.',
+    'book.century-17':         '17th c.',
+
     /* contact + form */
     'contact.tag':                 'Contact',
     'contact.title':               'Write to us',
     'contact.address-label':       'Address',
+    'contact.street':              '5 Oriente Núm. 5, 2nd floor',
     'contact.phone-label':         'Phone',
     'contact.hours-label':         'Hours',
     'contact.hours-detail':        'Tuesday to Sunday<br>10 am to 6 pm',
@@ -254,6 +294,10 @@ const translations = {
     'contact.message-label':       'Message',
     'contact.message-placeholder': 'How can we help?',
     'contact.message-hint':        'This is a demo and the form sends nothing. To reach the library, use the contact details.',
+    'contact.name-error':          'Enter your name',
+    'contact.email-error':         'Enter a valid email address',
+    'contact.subject-error':       'Select a reason',
+    'contact.message-error':       'Write a message of at least 10 characters',
     'contact.submit':              'Send message (demo)',
     'contact.submit-loading':      'Sending…',
     'contact.privacy':             'This redesign has no server behind it. Nothing you type here is sent or stored.',
@@ -347,6 +391,7 @@ function applyTheme(isDark) {
 let cachedLangBtns = null;
 let cachedI18nEls = null;
 let cachedI18nPlaceholderEls = null;
+let cachedI18nAltEls = null;
 
 function initLanguage() {
   const stored = pickLanguage(safeGet(STORAGE.lang), window.navigator.language);
@@ -376,6 +421,7 @@ function setLanguage(lang) {
 
   if (!cachedI18nEls) cachedI18nEls = Array.from(document.querySelectorAll('[data-i18n]'));
   if (!cachedI18nPlaceholderEls) cachedI18nPlaceholderEls = Array.from(document.querySelectorAll('[data-i18n-placeholder]'));
+  if (!cachedI18nAltEls) cachedI18nAltEls = Array.from(document.querySelectorAll('[data-i18n-alt]'));
 
   cachedI18nEls.forEach(el => {
     const value = lookup(translations, lang, el.dataset.i18n);
@@ -391,6 +437,10 @@ function setLanguage(lang) {
   cachedI18nPlaceholderEls.forEach(el => {
     const value = lookup(translations, lang, el.dataset.i18nPlaceholder);
     if (value !== undefined) el.setAttribute('placeholder', value);
+  });
+  cachedI18nAltEls.forEach(el => {
+    const value = lookup(translations, lang, el.dataset.i18nAlt);
+    if (value !== undefined) el.setAttribute('alt', value);
   });
 
   document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang } }));
@@ -472,7 +522,16 @@ function initMobileMenu() {
     document.body.style.overflow = '';
   };
 
+  // El panel cuelga de la cabecera, que baja lo que mida el aviso superior:
+  // su alto máximo es lo que queda de pantalla por debajo de ella.
+  const header = document.querySelector('header');
+  const fitMenu = () => {
+    if (header) nav.style.setProperty('--menu-top', `${header.getBoundingClientRect().bottom}px`);
+  };
+  window.addEventListener('resize', fitMenu);
+
   const openMenu = () => {
+    fitMenu();
     nav.classList.add('open');
     toggle.classList.add('active');
     toggle.setAttribute('aria-expanded', 'true');
@@ -651,8 +710,8 @@ function initContactForm() {
     form.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
 
     if (!form.checkValidity()) {
-      form.reportValidity();
       markInvalidFields(form);
+      form.querySelector('[aria-invalid="true"]')?.focus();
       return;
     }
 
@@ -674,6 +733,11 @@ function initContactForm() {
       submitBtn.disabled = false;
       submitLbl.textContent = originalLabel;
     }
+  });
+
+  // Quita el error en cuanto el campo pasa a ser válido
+  form.addEventListener('input', (e) => {
+    if (e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
   });
 
   function markInvalidFields(f) {
@@ -810,10 +874,7 @@ function initLightbox() {
   const headerEl = document.querySelector('header');
   const footerEl = document.querySelector('footer');
 
-  const sources = items.map(btn => {
-    const img = btn.querySelector('img');
-    return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '' };
-  });
+  const sources = items.map(btn => btn.querySelector('img'));
 
   let current = 0;
   let lastTrigger = null;
@@ -824,7 +885,9 @@ function initLightbox() {
   }
 
   function render() {
-    const { src, alt } = sources[current];
+    // El alt se lee en cada apertura: cambia con el idioma
+    const src = sources[current].getAttribute('src');
+    const alt = sources[current].getAttribute('alt') || '';
     imgEl.src = src;
     imgEl.alt = alt;
     capEl.textContent = alt;
