@@ -15,7 +15,7 @@ function categoryFor(src) {
   if (src.includes('palafoxiana-hero')) return 'hero';
   if (src.includes('logo')) return 'logo';
   if (/MG_\d+/.test(src)) return 'gallery';
-  if (['libros_hq', 'liber_chronicarum', 'palafox_libro_18', 'vesalius_fabrica', 'codex_mendoza', 'libros', 'erasmo_locura', 'quijote_1605']
+  if (['libros_hq', 'liber_chronicarum', 'palafox_libro_18', 'vesalius_fabrica', 'copernico_astronomia', 'newton_principia', 'erasmo_locura', 'quijote_1605']
         .some(n => src.includes(n))) return 'book';
   if (['grabdo-palafox', 'frenteinterior', 'interior_1'].some(n => src.includes(n))) return 'historia';
   return 'historia';

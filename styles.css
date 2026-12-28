@@ -593,8 +593,23 @@ header::after{
     display:none;
   }
 
-  .dropdown-menu{
-    display:contents;
+  /* Mismo peso que .main-nav ul (que lo fijaría a la pantalla) más una
+     clase: los submenús van siempre desplegados, dentro de la lista. */
+  .main-nav .dropdown-menu{
+    position:static;
+    display:block;
+    min-width:0;
+    max-height:none;
+    padding:0;
+    overflow:visible;
+    background:none;
+    border:0;
+    box-shadow:none;
+    opacity:1;
+    visibility:inherit;
+    pointer-events:auto;
+    transform:none;
+    transition:none;
   }
 
   .dropdown-menu li{
@@ -726,7 +741,8 @@ header::after{
 }
 
 .toggle-switch input:focus-visible ~ .toggle-slider{
-  box-shadow:0 0 0 3px var(--accent-soft);
+  outline:2px solid var(--accent);
+  outline-offset:2px;
 }
 
 .toggle-slider{
@@ -818,8 +834,8 @@ header::after{
   .main-nav{ flex:0 0 0; }
 
   .main-nav ul{
-    position:fixed;
-    top:var(--nav-h);
+    position:absolute;
+    top:100%;
     left:0;
     right:0;
     width:100%;
@@ -830,14 +846,17 @@ header::after{
     padding:0;
     background:var(--bg);
     border-top:1px solid var(--border);
-    max-height:calc(100vh - var(--nav-h));
+    max-height:calc(100vh - var(--menu-top,var(--nav-h)));
+    max-height:calc(100dvh - var(--menu-top,var(--nav-h)));
     overflow-y:auto;
     transform:translateX(-100%);
-    transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    visibility:hidden;
+    transition:transform 0.3s cubic-bezier(0.4,0,0.2,1),visibility 0.3s;
   }
 
   .main-nav.open ul{
     transform:translateX(0);
+    visibility:visible;
   }
 
   .main-nav a{
@@ -846,6 +865,7 @@ header::after{
     padding:var(--sp-4) var(--sp-8);
     font-size:.78rem;
   }
+
 }
 
 
@@ -1232,7 +1252,7 @@ article[data-category~="incunable"] .book-cat-badge{ color:var(--accent); }
 /* Form — modern museum-style */
 #contact-form{
   --field-bg:rgb(255,255,255,.04);
-  --field-border:rgb(255,255,255,.14);
+  --field-border:rgb(255,255,255,.38);
   --field-text:#f2f2f2;
   --field-muted:rgb(255,255,255,.55);
 }
@@ -1253,7 +1273,7 @@ article[data-category~="incunable"] .book-cat-badge{ color:var(--accent); }
   gap:var(--sp-1);
   margin-bottom:var(--sp-3);
   font-family:var(--font-sans);
-  font-size:.7rem;
+  font-size:.75rem;
   font-weight:600;
   letter-spacing:.14em;
   text-transform:uppercase;
@@ -1263,7 +1283,7 @@ article[data-category~="incunable"] .book-cat-badge{ color:var(--accent); }
 .required{
   color:var(--accent);
   font-weight:400;
-  font-size:.9em;
+  font-size:1em;
 }
 
 input,
@@ -1312,7 +1332,7 @@ textarea{
 input:hover,
 textarea:hover,
 select:hover{
-  border-color:rgb(255,255,255,.35);
+  border-color:rgb(255,255,255,.6);
 }
 
 input:focus,
@@ -1337,11 +1357,29 @@ textarea:invalid:not(:placeholder-shown){
   border-color:rgb(220,80,80,.7);
 }
 
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"]{
+  border-color:#e89090;
+}
+
+.field-error{
+  display:none;
+  margin-top:.5rem;
+  font-family:var(--font-sans);
+  font-size:.8125rem;
+  color:#e89090;
+}
+[aria-invalid="true"] ~ .field-error{ display:block; }
+
+/* Al saltar al primer error, que la cabecera fija no tape campo ni etiqueta */
+[aria-invalid="true"]{ scroll-margin-top:calc(var(--nav-h) + 3rem); }
+
 .form-hint{
   display:block;
   margin-top:.5rem;
   font-family:var(--font-sans);
-  font-size:.72rem;
+  font-size:.75rem;
   color:var(--field-muted);
   font-style:italic;
 }
@@ -1389,7 +1427,7 @@ textarea:invalid:not(:placeholder-shown){
 }
 
 .form-submit:focus-visible{
-  outline:2px solid var(--on-accent);
+  outline:2px solid #fff;
   outline-offset:2px;
 }
 
@@ -1419,7 +1457,7 @@ textarea:invalid:not(:placeholder-shown){
 .form-privacy{
   margin-top:1rem;
   font-family:var(--font-sans);
-  font-size:.7rem;
+  font-size:.75rem;
   line-height:1.6;
   color:var(--field-muted);
   text-align:center;
@@ -1542,8 +1580,8 @@ textarea:invalid:not(:placeholder-shown){
 .lightbox-close{
   top:1.25rem;
   right:1.5rem;
-  width:42px;
-  height:42px;
+  width:44px;
+  height:44px;
   font-size:1.5rem;
   line-height:1;
 }
@@ -1581,9 +1619,11 @@ body.lightbox-open{
   .lightbox{
     padding:3.5rem 1rem 4rem;
   }
-  .lightbox-close{ width:36px; height:36px; font-size:1.25rem; top:.75rem; right:.75rem; }
+  .lightbox-close{ font-size:1.25rem; top:.75rem; right:.75rem; }
   .lightbox-counter{ top:1rem; left:1rem; }
-  .lightbox-nav{ width:40px; height:40px; font-size:1.4rem; }
+
+  /* Aquí las flechas caen sobre la foto: fondo oscuro para que se lean */
+  .lightbox-nav{ width:44px; height:44px; font-size:1.4rem; background:rgb(8,7,5,.65); }
   .lightbox-prev{ left:.5rem; }
   .lightbox-next{ right:.5rem; }
   .lightbox-img{ max-height:calc(100vh - 11rem); }
@@ -1721,6 +1761,36 @@ footer{
   transform:none;
 }
 
+/* ── Menú compacto (< 1280 px): áreas táctiles ─────────── */
+@media (width < 1280px){
+  /* Área táctil de 44px; el subrayado pasa al texto para que no baje con ella */
+  .logo{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+    min-height:44px;
+  }
+
+  .info-link,
+  .contact-item a,
+  .footer-info-block a,
+  .footer-nav-links a{
+    display:inline-flex;
+    align-items:center;
+    min-width:44px;
+    min-height:44px;
+    padding-bottom:0;
+    border-bottom:0;
+  }
+
+  .info-link,
+  .contact-item a{
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:.35em;
+  }
+}
+
 /* ── Tablet (768–1023 px) ─────────────────────────────── */
 @media (max-width:1023px){
   .hero-text{ grid-column:1 / span 7; }
@@ -1782,6 +1852,14 @@ footer{
 }
 
 @media (max-width:479px){
+  /* Deja al logo el ancho que gastaban los huecos de la cabecera */
+  .header-container{ gap:var(--sp-2); }
+  .header-controls{ gap:var(--sp-1); }
+  .menu-toggle{ margin-right:-10px; }
+
+  .collection-tabs{ gap:var(--sp-4); }
+  .tab-btn{ letter-spacing:.1em; }
+
   .info-card{ grid-column:1 / -1; }
   .info-card > :last-child{ margin-bottom:var(--sp-6); }
 }

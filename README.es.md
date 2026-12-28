@@ -133,7 +133,7 @@ flowchart LR
 ├── vendor/
 │   └── lenis.min.js   Smooth scroll library
 ├── index.html         HTML semántico + ARIA + CSP + JSON-LD
-├── styles.css         ~2,400 líneas CSS vanilla
+├── styles.css         ~1,900 líneas CSS vanilla
 ├── script.js          Módulo ES (lógica en src/logic.js)
 ├── src/
 │   └── logic.js        Lógica pura testeable (Vitest)

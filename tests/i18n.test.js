@@ -8,9 +8,9 @@ const root = resolve(__dirname, '..');
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 const script = readFileSync(resolve(root, 'script.js'), 'utf8');
 
-// Recoge todas las claves data-i18n / data-i18n-placeholder del HTML
+// Recoge todas las claves data-i18n / data-i18n-placeholder / data-i18n-alt del HTML
 const keys = new Set();
-const keyRe = /data-i18n(?:-placeholder)?="([^"]+)"/g;
+const keyRe = /data-i18n(?:-placeholder|-alt)?="([^"]+)"/g;
 let m;
 while ((m = keyRe.exec(html))) keys.add(m[1]);
 

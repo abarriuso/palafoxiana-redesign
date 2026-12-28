@@ -14,15 +14,21 @@ It does NOT extend to the following assets:
   `frenteinterior*.jpg`, `puerta_*.jpg`, `fachada*`, `grabdo-palafox*`).
   These are © Biblioteca Palafoxiana / Gobierno del Estado de Puebla and are
   reproduced here for educational/portfolio purposes only.
+  Source of `MG_2286_galeria`: https://www.palafoxiana.com/galerias/
+  (https://www.palafoxiana.com/wp-content/gallery/biblioteca/MG_2286.jpg).
 
   Historical Reproductions
   ------------------------
   Reproductions of incunabula, manuscripts, and printed books in `assets/`
-  (filenames `liber_chronicarum.jpg`, `vesalius_*.jpg`, `codex_*.jpg`,
-  `erasmo_*.jpg`, `quijote_*.jpg`, `libros*.jpg`, `palafox_libro_*.jpg`).
+  (filenames `liber_chronicarum.jpg`, `vesalius_*.jpg`, `copernico_*.jpg`,
+  `newton_*.jpg`, `erasmo_*.jpg`, `quijote_*.jpg`, `libros*.jpg`, `palafox_libro_*.jpg`).
   These remain © their respective copyright holders. Many of the underlying
   works are in the public domain, but the specific photographic reproductions
   are not necessarily so.
+  Source of `copernico_astronomia` and `newton_principia` (cropped):
+  https://www.palafoxiana.com/eventos/
+  (https://www.palafoxiana.com/wp-content/gallery/evento/MG_2245.jpg and
+  https://www.palafoxiana.com/wp-content/gallery/evento/MG_2247.jpg).
 
   Institutional Texts
   -------------------
