@@ -128,15 +128,16 @@ const translations = {
     'tab.incunable':        'Incunables',
     'tab.libros':           'Libros impresos',
     'badge.incunable':      'Incunable',
-    'badge.libros':         'Libro impreso',
     'badge.teologia':       'Teología',
     'badge.ciencia':        'Ciencia',
     'badge.literatura':     'Literatura',
 
     /* fichas de libro */
     'book.chronicarum-author': 'Hartmann Schedel · imp. A. Koberger',
-    'book.vocabulario-author': 'Fr. Alonso de Molina · imp. A. de Espinosa',
-    'book.doctrina-author':    'Fr. Juan de la Anunciación · imp. P. Balli',
+    'book.astronomia-author':  'Nicolás Copérnico · imp. W. Iansonius',
+    'book.astronomia-alt':     'Portada de Astronomia Instaurata, de Copérnico, con el sello de la biblioteca',
+    'book.principia-author':   'Isaac Newton · Ámsterdam',
+    'book.principia-alt':      'Portada de los Principia de Newton, impresa en rojo y negro',
     'book.century-16':         's. XVI',
     'book.century-17':         's. XVII',
 
@@ -259,17 +260,18 @@ const translations = {
     'tab.incunable':        'Incunabula',
     'tab.libros':           'Printed books',
     'badge.incunable':      'Incunable',
-    'badge.libros':         'Printed book',
     'badge.teologia':       'Theology',
     'badge.ciencia':        'Science',
     'badge.literatura':     'Literature',
 
     /* book cards */
     'book.chronicarum-author': 'Hartmann Schedel · printed by A. Koberger',
-    'book.vocabulario-author': 'Fr. Alonso de Molina · printed by A. de Espinosa',
-    'book.doctrina-author':    'Fr. Juan de la Anunciación · printed by P. Balli',
-    'book.century-16':         '16th c.',
-    'book.century-17':         '17th c.',
+    'book.astronomia-author':  'Nicolaus Copernicus · printed by W. Iansonius',
+    'book.astronomia-alt':     "Title page of Copernicus's Astronomia Instaurata, with the library's stamp",
+    'book.principia-author':   'Isaac Newton · Amsterdam',
+    'book.principia-alt':      "Title page of Newton's Principia, printed in red and black",
+    'book.century-16':         '1500s',
+    'book.century-17':         '1600s',
 
     /* contact + form */
     'contact.tag':                 'Contact',
