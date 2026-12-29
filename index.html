@@ -57,7 +57,9 @@
   <meta name="twitter:description" content="La primera biblioteca pública de América. Fundada en 1646 en Puebla, México. Patrimonio UNESCO." />
   <meta name="twitter:image" content="https://abarriuso.github.io/palafoxiana-redesign/assets/palafoxiana-hero-1200.jpg" />
 
-  <link rel="preload" as="image" href="assets/palafoxiana-hero-1200.avif" fetchpriority="high" />
+  <!-- Mismo srcset/sizes que el <source> AVIF de la hero: así se precarga la anchura
+       que el navegador va a usar (no siempre la de 1200 px), y solo si admite AVIF. -->
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/palafoxiana-hero-400.avif 400w, assets/palafoxiana-hero-800.avif 800w, assets/palafoxiana-hero-1200.avif 1200w" imagesizes="(max-width:768px) 100vw, 40vw" fetchpriority="high" />
 
   <!-- Datos estructurados -->
   <script type="application/ld+json">
@@ -77,8 +79,9 @@
   }
   </script>
 
-  <!-- Content Security Policy (meta-tag: GitHub Pages no permite headers HTTP) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests" />
+  <!-- Content Security Policy (meta-tag: GitHub Pages no permite headers HTTP).
+       Sin frame-ancestors: en un <meta> el navegador lo ignora y lo marca como error. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
 
   <script src="vendor/lenis.min.js" defer></script>
 </head>
