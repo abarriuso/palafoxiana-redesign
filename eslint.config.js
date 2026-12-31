@@ -39,6 +39,12 @@ export default [
     },
   },
   {
+    files: ['tests/**/*.js'],
+    languageOptions: {
+      globals: { process: 'readonly', Element: 'readonly', Event: 'readonly', KeyboardEvent: 'readonly' },
+    },
+  },
+  {
     ignores: ['node_modules/**', 'assets/**', 'vendor/**', 'dist/**'],
   },
 ];

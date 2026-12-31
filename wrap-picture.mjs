@@ -32,6 +32,8 @@ let count = 0;
 html = html.replace(imgRe, (full, attrs) => {
   const src = getAttr(attrs, 'src');
   if (!src || !/^assets\//.test(src)) return full;
+  // Ya convertida: volver a envolverla dejaría un <picture> dentro de otro.
+  if (/-1200\.\w+$/.test(src)) return full;
 
   const cat = categoryFor(src);
   const m = src.match(/^(assets\/.*?)(\.(?:jpg|jpeg|png|webp))$/i);

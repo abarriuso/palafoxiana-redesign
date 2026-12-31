@@ -379,6 +379,9 @@ function initLanguage() {
     btn.addEventListener('click', () => {
       if (btn.dataset.lang !== document.documentElement.lang) {
         setLanguage(btn.dataset.lang);
+        // Solo se guarda lo que se elige: el idioma deducido del navegador
+        // debe volver a deducirse en la siguiente visita.
+        safeSet(STORAGE.lang, btn.dataset.lang);
       }
     });
   });
@@ -387,10 +390,8 @@ function initLanguage() {
 }
 
 function setLanguage(lang) {
-  safeSet(STORAGE.lang, lang);
   document.documentElement.lang = lang;
 
-  if (!cachedLangBtns) cachedLangBtns = Array.from(document.querySelectorAll('.lang-btn'));
   cachedLangBtns.forEach(btn => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle('active', active);
@@ -571,9 +572,8 @@ function initLenis() {
   lenisRafId = requestAnimationFrame(raf);
 
   // El bucle se detiene solo cuando el lightbox está abierto.
-  const stopWhen = ['lightbox-open'];
   const observer = new MutationObserver(() => {
-    const blocked = stopWhen.some(c => document.body.classList.contains(c));
+    const blocked = document.body.classList.contains('lightbox-open');
     if (blocked) {
       lenisRunning = false;
       if (lenisRafId) { cancelAnimationFrame(lenisRafId); lenisRafId = null; }
@@ -670,9 +670,6 @@ function initContactForm() {
   const honeypot  = form.querySelector('input[name="website"]');
   if (!submitBtn || !submitLbl) return;
 
-  // Placeholders iniciales (setLanguage ya los reaplica al cambiar idioma)
-  applyPlaceholders();
-
   let feedbackTimer = null;
 
   form.addEventListener('submit', async (e) => {
@@ -696,7 +693,6 @@ function initContactForm() {
     // Loading state
     submitBtn.classList.add('loading');
     submitBtn.disabled = true;
-    const originalLabel = submitLbl.textContent;
     submitLbl.textContent = dict('contact.submit-loading') || 'Enviando…';
 
     try {
@@ -709,7 +705,8 @@ function initContactForm() {
     } finally {
       submitBtn.classList.remove('loading');
       submitBtn.disabled = false;
-      submitLbl.textContent = originalLabel;
+      // La clave y no el texto de antes: el idioma pudo cambiar mientras enviaba.
+      submitLbl.textContent = dict('contact.submit');
     }
   });
 
@@ -736,18 +733,10 @@ function initContactForm() {
       }, FEEDBACK_HIDE_MS);
     }
   }
-
-  function applyPlaceholders() {
-    form.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      const value = dict(el.dataset.i18nPlaceholder);
-      if (value) el.setAttribute('placeholder', value);
-    });
-  }
 }
 
 function dict(key) {
-  const lang = document.documentElement.lang || 'es';
-  return (translations[lang] || translations.es)[key];
+  return lookup(translations, document.documentElement.lang, key);
 }
 
 /* ── Filtro de colección (tabs) ──────────────────────── */
@@ -813,7 +802,7 @@ function initCollectionTabs() {
           moreBtn.setAttribute('aria-expanded', 'false');
           setMoreLabel('collection.show-more');
         }
-        grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        grid.scrollIntoView({ behavior: PREFERS_REDUCED_MOTION ? 'auto' : 'smooth', block: 'nearest' });
       }
       applyLimit();
     });

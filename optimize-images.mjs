@@ -9,7 +9,6 @@ const WEBP_QUALITY = 75;
 
 const isWidthVariant = (name) => /-\d+\.(avif|webp|jpg|jpeg|png)$/i.test(name);
 const isSource = (name) => /\.(jpg|jpeg|png|webp)$/i.test(name)
-  && !/\.(gif|avif|ico|svg)$/i.test(name)
   && !isWidthVariant(name)
   && !/favicon/i.test(name);
 
